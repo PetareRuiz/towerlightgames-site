@@ -29,8 +29,8 @@ var ICON={
   jogo:'<path d="M6.5 7.5h11a4 4 0 014 4.3l-.5 4.7a2.6 2.6 0 01-4.6 1.4L14.6 15H9.4l-1.8 2.9A2.6 2.6 0 013 16.5l-.5-4.7a4 4 0 014-4.3z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/>',
   manual:'<path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 19.5V4.5"/><path d="M9 7h7M9 11h5"/>',
   tutorial:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-  estudio:'<path d="M9 21V10h6v11"/><path d="M8 10l4-7 4 7"/><path d="M6 21h12"/><path d="M12 13v2"/>'};
-var ITENS=[["inicio","index.html#inicio","nav.inicio"],["jogo","index.html#jogo","nav.jogo"],["manual","manual.html","nav.manual"],["tutorial","tutorial.html","nav.tutorial"],["estudio","index.html#estudio","nav.estudio"]];
+  bastidores:'<path d="M15.2 4.3l4.5 4.5L9.4 19.1 4 20l.9-5.4z"/><path d="M13 6.5l4.5 4.5"/><path d="M4.9 14.6l4.5 4.5"/>'};
+var ITENS=[["inicio","index.html#inicio","nav.inicio"],["jogo","index.html#jogo","nav.jogo"],["manual","manual.html","nav.manual"],["tutorial","tutorial.html","nav.tutorial"],["bastidores","bastidores.html","nav.bastidores"]];
 var nav=document.createElement("nav");nav.className="nav";nav.setAttribute("aria-label","Menu");
 nav.innerHTML='<div class="vidro"></div><svg aria-hidden="true"><defs>'+
   '<linearGradient id="nvBrilho" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#e0b062" stop-opacity="0"/><stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/><stop offset="1" stop-color="#e0b062" stop-opacity="0"/></linearGradient>'+
@@ -64,10 +64,10 @@ addEventListener("resize",function(){NV.cx=NV.alvo=centroDe(NV.ativo);desenhaNav
 // na página inicial, o menu acompanha a seção que está na tela
 if(PAG==="inicio"){
   $$(".itens a",nav).forEach(function(a){if(a.getAttribute("href").indexOf("index.html#")===0)a.setAttribute("href",a.getAttribute("href").replace("index.html",""));});
-  var secs=["inicio","jogo","estudio"].map(function(i){return document.getElementById(i);}).filter(Boolean);
-  var spy=function(){var y=scrollY+innerHeight*.45,at="inicio";secs.forEach(function(s){if(s.offsetTop<=y)at=s.id;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)at="estudio";ativa(at);};
+  var secs=["inicio","jogo","bastidores"].map(function(i){return document.getElementById(i);}).filter(Boolean);
+  var spy=function(){var y=scrollY+innerHeight*.45,at="inicio";secs.forEach(function(s){if(s.offsetTop<=y)at=s.id;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)at="bastidores";ativa(at);};
   addEventListener("scroll",spy,{passive:true});ativa("inicio",true);spy();
-}else ativa(PAG==="privacidade"?"estudio":PAG,true);
+}else ativa(PAG==="privacidade"?"inicio":PAG,true);
 
 /* ---------- textos ---------- */
 function aplicar(){
@@ -119,5 +119,11 @@ if(V){var SB=document.getElementById("somv");var calmo=matchMedia("(prefers-redu
   if("IntersectionObserver" in window&&!calmo)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)V.play().catch(function(){});else V.pause();});},{threshold:.35}).observe(V);
   else if(calmo){V.controls=true;}
   document.addEventListener("tlg-idioma",rot);}
+/* bastidores: cada vídeo toca sem som só enquanto está na tela */
+var VS=$$("video[data-auto]");
+if(VS.length){var parado=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(parado||!("IntersectionObserver" in window))VS.forEach(function(v){v.controls=true;v.preload="metadata";});
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){});}else v.pause();});},{threshold:.4});
+    VS.forEach(function(v){io.observe(v);});}}
 aplicar();
 })();
