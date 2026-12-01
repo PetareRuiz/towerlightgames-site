@@ -125,5 +125,12 @@ if(VS.length){var parado=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(parado||!("IntersectionObserver" in window))VS.forEach(function(v){v.controls=true;v.preload="metadata";});
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){});}else v.pause();});},{threshold:.4});
     VS.forEach(function(v){io.observe(v);});}}
+/* estudos a lápis: toque para ver a folha inteira */
+$$("[data-zoom]").forEach(function(b){b.onclick=function(){
+  var o=document.createElement("div");o.className="amplia";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML='<img alt=""><button type="button">\u00d7</button>';var im=$("img",o);im.src=b.dataset.zoom;im.alt=$("img",b).alt;
+  var x=$("button",o);x.setAttribute("aria-label",t("bast.fechar"));
+  var fecha=function(){o.remove();document.removeEventListener("keydown",esc);b.focus();},esc=function(e){if(e.key==="Escape")fecha();};
+  o.onclick=fecha;document.addEventListener("keydown",esc);document.body.appendChild(o);x.focus();};});
 aplicar();
 })();

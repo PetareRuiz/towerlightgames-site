@@ -189,3 +189,35 @@ footer a{margin:0 8px}
   .estudio.caixa{grid-template-columns:1fr;gap:12px;padding:20px}
   .estudio.caixa img{width:84px;border-radius:18px}
 }
+
+/* estudos a lápis: a folha do sketchbook ocupa o quadro; toque para ampliar */
+.etapa .mid.papel,.estudo .mid.papel{background:radial-gradient(80% 70% at 50% 45%,#2a3f63 0%,#0a162c 100%)}
+.zoom{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;height:100%;cursor:zoom-in}
+.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:18px}
+.etapa .mid.papel img,.estudo .mid.papel img{width:90%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px;filter:none;
+  box-shadow:0 14px 28px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4);transform:rotate(-2deg);transition:transform .3s}
+.zoom:hover img{transform:rotate(0) scale(1.02)}
+.lupa{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--cream);
+  background:rgba(8,20,40,.8);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.prox .lead{margin:0 0 18px;font-size:17px;color:#d5dbe6;max-width:720px}
+.estudos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.estudo{margin:0;display:flex;flex-direction:column;gap:10px}
+.estudo .mid{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.estudo .mid.papel img{width:88%}
+.estudo figcaption b{display:block;font:900 17px Cinzel,serif;letter-spacing:.06em;color:var(--cream)}
+.estudo figcaption span{color:var(--gold);font-weight:700;font-size:14px}
+@media (max-width:640px){.estudos{grid-template-columns:1fr}}
+/* ampliação */
+.amplia{position:fixed;inset:0;z-index:60;background:rgba(4,10,22,.92);display:grid;place-items:center;padding:16px;cursor:zoom-out;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.amplia img{max-width:min(96vw,1254px);max-height:88vh;width:auto;height:auto;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.amplia button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(8,20,40,.85);color:var(--cream);font-size:24px;line-height:1;cursor:pointer}
+/* chamada da página inicial: três folhas em leque */
+.trio.estudos3{align-items:center;padding:34px 20px}
+.trio.estudos3 img{width:40%;margin:0 -5%;border-radius:3px;filter:none;box-shadow:0 14px 26px rgba(0,0,0,.55)}
+.trio.estudos3 img:nth-child(1){transform:rotate(-7deg) translateY(10px)}
+.trio.estudos3 img:nth-child(2){width:44%;transform:rotate(1deg)}
+.trio.estudos3 img:nth-child(3){transform:rotate(7deg) translateY(10px)}
+.trio.estudos3:hover img:nth-child(1){transform:rotate(-9deg) translate(-6px,4px)}
+.trio.estudos3:hover img:nth-child(3){transform:rotate(9deg) translate(6px,4px)}
