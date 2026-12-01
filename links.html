@@ -16,7 +16,7 @@
 <style>
 /* página da bio do Instagram: só o essencial, pensada para o celular */
 body{padding:0}
-.lk{max-width:480px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.lk{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
 .lk .icone{width:96px;height:96px;border-radius:24px;border:1px solid var(--line);box-shadow:0 10px 34px rgba(224,160,70,.28)}
 .lk h1{font:900 30px/1.1 Cinzel,serif;letter-spacing:.06em;margin:16px 0 4px}
 .lk .sub{font:700 14px Cinzel,serif;letter-spacing:.16em;color:var(--gold);margin:0}
@@ -31,14 +31,17 @@ body{padding:0}
 .item .seta{margin-left:auto;flex:none;color:var(--gold);font-size:20px}
 .item.ouro{background:linear-gradient(180deg,rgba(240,196,114,.22),rgba(200,134,42,.14));border-color:rgba(224,176,98,.6)}
 .item .ic{flex:none;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:rgba(241,230,204,.06);color:var(--gold)}
-.idiomas{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:28px}
+.idiomas{display:flex;justify-content:center;align-items:center;gap:2px;flex-wrap:wrap;margin:0 auto 22px;padding:4px 6px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+.idiomas .globo{display:grid;place-items:center;color:var(--gold);padding:0 4px 0 6px}
+.idiomas .ops{display:flex;flex-wrap:wrap;justify-content:center}
 .idiomas button{background:none;border:1px solid transparent;color:var(--soft);font:700 13px Figtree;letter-spacing:.08em;padding:5px 9px;border-radius:14px;cursor:pointer}
-.idiomas button[aria-current="true"]{border-color:var(--line);color:var(--gold)}
+.idiomas button[aria-current="true"]{background:rgba(224,176,98,.18);border-color:rgba(224,176,98,.55);color:var(--gold)}
 .lk footer{margin-top:18px;border:0;padding:0;font-size:13px}
 </style>
 </head>
 <body>
 <main class="lk">
+  <div class="idiomas" aria-label="Idioma"><span class="globo" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg></span><span class="ops"></span></div>
   <img class="icone" src="img/aethrion_icone.jpg" alt="AETHRION" width="96" height="96">
   <h1>AETHRION</h1>
   <p class="sub">Tower Light Games</p>
@@ -54,7 +57,6 @@ body{padding:0}
     <a class="item" href="index.html"><img class="th" src="img/tlg_icone.png" alt="" width="58" height="58"><div><b data-i="lk.site">Ir para o site</b><span>towerlightgames.com</span></div><span class="seta">›</span></a>
   </nav>
 
-  <div class="idiomas" aria-label="Idioma"></div>
   <footer>© 2026 Tower Light Games · <a href="privacidade.html" data-i="priv">Política de privacidade</a></footer>
 </main>
 <script src="assets/i18n.js"></script>
@@ -64,7 +66,7 @@ body{padding:0}
 var L=["pt","en","es","fr","de","it"],S=window.I18N.S,lang;
 try{lang=localStorage.getItem("tlg_lang");}catch(e){}
 if(L.indexOf(lang)<0){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"pt").slice(0,2).toLowerCase();lang=L.indexOf(n)<0?"en":n;}
-var box=document.querySelector(".idiomas");
+var box=document.querySelector(".idiomas .ops");
 box.innerHTML=L.map(function(l){return '<button type="button" data-l="'+l+'">'+l.toUpperCase()+'</button>';}).join("");
 function aplicar(){var i=L.indexOf(lang);
   document.documentElement.lang=lang==="pt"?"pt-BR":lang;
