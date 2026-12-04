@@ -71,7 +71,7 @@ details p{color:var(--soft);margin:10px 0 0}
   <li><b>Inscreva-se</b><span>Preencha a ficha abaixo e escolha a sua peça.</span></li>
   <li><b>Receba o convite</b><span>Mandamos por e-mail o link do teste no Google Play.</span></li>
   <li><b>Jogue 14 dias</b><span>Mantenha o jogo instalado e abra todos os dias.</span></li>
-  <li><b>Ganhe a peça</b><span>O Diário do testador dá o seu código, e a peça vai pelo correio.</span></li>
+  <li><b>Ganhe a peça</b><span>O Diário do testador dá o seu código, e a peça vai pelo correio, com frete por nossa conta.</span></li>
 </ol>
 
 <h2 id="ficha">Escolha a sua peça</h2>
@@ -93,10 +93,8 @@ details p{color:var(--soft);margin:10px 0 0}
     <label class="campo">Cidade e estado<input type="text" name="cidade" placeholder="Curitiba - PR" required></label>
   </div>
   <label class="campo">E-mail da sua conta Google<small>O mesmo e-mail que você usa na Play Store do seu celular Android. É por ele que o Google libera o teste.</small><input type="email" name="email" autocomplete="email" placeholder="voce@gmail.com" required></label>
-  <label class="campo">Seu celular tem NFC?<small>O bônus é ativado encostando a peça no celular.</small>
-    <select name="nfc" required><option value="">Escolha…</option><option>Sim</option><option>Não</option><option>Não sei</option></select></label>
 
-  <label class="aceite"><input type="checkbox" name="android" required><span>Tenho um celular <b>Android</b> e moro no Brasil.</span></label>
+  <label class="aceite"><input type="checkbox" name="android" required><span>Tenho um celular <b>Android com NFC</b> e moro no Brasil. <a href="#nfc">Como saber se tenho NFC?</a></span></label>
   <label class="aceite"><input type="checkbox" name="regras" required><span>Li e concordo com as <a href="#regras">regras do teste</a>.</span></label>
   <label class="aceite"><input type="checkbox" name="dados" required><span>Autorizo o uso dos meus dados apenas para o teste e o envio da peça, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
 
@@ -106,21 +104,22 @@ details p{color:var(--soft);margin:10px 0 0}
 
 <h2 id="regras">Regras do teste</h2>
 <ol class="regras">
-  <li>Para participar é preciso ter <b>celular Android</b>, uma <b>conta Google</b> e morar no Brasil.</li>
+  <li>Para participar é preciso ter <b>celular Android com NFC</b>, uma <b>conta Google</b> e morar no Brasil. Sem NFC não é possível ativar o bônus da peça, por isso ele é obrigatório.</li>
   <li>Cada pessoa pode se inscrever <b>uma vez</b> e recebe <b>uma peça</b>. As vagas e as peças de cada tipo são limitadas: quando um tipo acaba, ele sai da ficha.</li>
   <li>Depois da inscrição, você recebe por e-mail o convite com o link do teste no Google Play. Instale o AETHRION por esse link.</li>
   <li>Mantenha o jogo <b>instalado e participando do teste por 14 dias seguidos</b> (é o que o Google exige para o jogo ser lançado) e abra-o <b>pelo menos uma vez por dia</b>: é assim que o Diário do testador conta os seus dias.</li>
   <li>Ao completar os 14 dias, o <b>Diário do testador</b>, dentro do jogo, mostra o seu código de conclusão. Envie esse código pelo link do Diário, junto com o endereço de entrega.</li>
-  <li>A peça escolhida é enviada pelos Correios para o endereço informado na conclusão.</li>
-  <li>O bônus da peça vale na versão final do jogo e é ativado encostando a peça num celular com NFC.</li>
+  <li>A peça escolhida é enviada pelos Correios para o endereço informado na conclusão, com <b>frete pago pela Tower Light Games</b>.</li>
+  <li>O bônus da peça vale na versão final do jogo e é ativado encostando a peça no celular. Cada peça tem uma tag NFC protegida e única.</li>
   <li>Os seus dados são usados só para o teste e para o envio da peça, e não são compartilhados com ninguém.</li>
 </ol>
 
 <h2>Perguntas frequentes</h2>
 <details><summary>Tenho iPhone. Posso participar?</summary><p>Por enquanto não: este teste é só para Android. A versão para iPhone vem depois.</p></details>
-<details><summary>Preciso pagar alguma coisa?</summary><p>Não. A inscrição, o teste e a peça são gratuitos.</p></details>
+<details><summary>Preciso pagar alguma coisa?</summary><p>Não. A inscrição, o teste, a peça e o frete são gratuitos.</p></details>
 <details><summary>E se eu esquecer de abrir o jogo um dia?</summary><p>O importante é manter o jogo instalado e participar do teste até o fim. Se acontecer, fale com a gente pelo Instagram @towerlightgames.</p></details>
-<details><summary>Meu celular não tem NFC. E agora?</summary><p>Marque "Não" na ficha. Você continua participando e recebe a peça; vamos avisar como ativar o bônus nesses casos.</p></details>
+<details id="nfc"><summary>Como sei se o meu celular tem NFC?</summary><p>Abra as <b>Configurações</b> do celular e digite "NFC" na busca. Se aparecer a opção, ele tem: deixe ligada. A maioria dos celulares Android dos últimos anos tem NFC.</p></details>
+<details><summary>Meu celular não tem NFC. Posso participar?</summary><p>Infelizmente não. O bônus é ativado só encostando a peça no celular, então o NFC é necessário. Mas você pode jogar a demo gratuita quando o AETHRION for lançado!</p></details>
 </main>
 
 <footer style="text-align:center">© 2026 Tower Light Games · <a href="privacidade.html">Política de privacidade</a></footer>
@@ -130,7 +129,7 @@ details p{color:var(--soft);margin:10px 0 0}
 /* Inscrições: os dados vão para um Formulário Google (que salva numa planilha).
    Preencha FORM.url e os campos "entry.…" quando o formulário existir.
    Para tirar um tipo de peça da ficha quando acabar, coloque o nome em FORM.esgotadas (ex.: ["braseiro"]). */
-var FORM={url:"",campos:{nome:"",telefone:"",cidade:"",email:"",nfc:"",peca:""},esgotadas:[]};
+var FORM={url:"",campos:{nome:"",telefone:"",cidade:"",email:"",peca:""},esgotadas:[]};
 (function(){
 var f=document.getElementById("form"),msg=document.getElementById("msg"),bt=document.getElementById("enviar");
 FORM.esgotadas.forEach(function(p){var l=f.querySelector('[data-peca="'+p+'"]');if(l){l.classList.add("esgotada");var i=l.querySelector("input");i.disabled=true;l.querySelector(".bonus").textContent="Esgotada";}});
@@ -142,10 +141,9 @@ f.addEventListener("submit",function(e){e.preventDefault();
   if(tel.length<10)return aviso("Confira o telefone, com DDD.","erro");
   if(!(d.get("cidade")||"").trim())return aviso("Preencha a cidade e o estado.","erro");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return aviso("Confira o e-mail da sua conta Google.","erro");
-  if(!d.get("nfc"))return aviso("Conte se o seu celular tem NFC.","erro");
   if(!d.get("android")||!d.get("regras")||!d.get("dados"))return aviso("Marque as três confirmações no fim da ficha.","erro");
   if(!FORM.url)return aviso("As inscrições abrem em breve! Siga @towerlightgames no Instagram para saber quando.","erro");
-  var envio=new FormData();["nome","telefone","cidade","email","nfc","peca"].forEach(function(k){if(FORM.campos[k])envio.append(FORM.campos[k],(d.get(k)||"").toString().trim());});
+  var envio=new FormData();["nome","telefone","cidade","email","peca"].forEach(function(k){if(FORM.campos[k])envio.append(FORM.campos[k],(d.get(k)||"").toString().trim());});
   bt.disabled=true;bt.textContent="Enviando…";
   fetch(FORM.url,{method:"POST",mode:"no-cors",body:envio}).then(function(){
     f.querySelectorAll("input,select,button").forEach(function(x){x.disabled=true;});
