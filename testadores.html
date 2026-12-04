@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seja testador do AETHRION · Tower Light Games</title>
+<meta name="description" content="Jogue AETHRION antes de todo mundo, ajude a lançar o jogo no Google Play e ganhe uma peça exclusiva impressa em 3D, numerada e com NFC.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#081428">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Seja testador do AETHRION">
+<meta property="og:description" content="Jogue antes de todo mundo e ganhe uma peça exclusiva impressa em 3D, numerada e com NFC.">
+<meta property="og:image" content="https://towerlightgames.com/img/aethrion_icone.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tst{max-width:880px;margin:0 auto;padding:0 20px 140px}
+.tst h2{font:900 clamp(24px,3.6vw,32px)/1.2 Cinzel,serif;letter-spacing:.04em;margin:56px 0 8px}
+.tst .lead{margin:14px 0 0}
+.passos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:p}
+.passos li{counter-increment:p;border:1px solid var(--line);border-radius:18px;padding:18px 16px;background:rgba(241,230,204,.035)}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#f0c472,#c8862a);color:#1a1206;font-weight:900;margin-bottom:10px}
+.passos b{display:block;color:var(--cream);margin-bottom:4px}
+.passos span{color:var(--soft);font-size:15px}
+.pecas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.peca{position:relative;display:block;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:18px;background:rgba(241,230,204,.035);transition:border-color .15s,transform .15s}
+.peca:hover{transform:translateY(-2px)}
+.peca input{position:absolute;opacity:0;pointer-events:none}
+.peca .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(224,176,98,.12);margin-bottom:12px}
+.peca .ic img{width:52px;height:52px;object-fit:contain}
+.peca b{display:block;font-size:18px;color:var(--cream)}
+.peca .bonus{display:block;color:var(--gold);font-weight:800;margin:4px 0}
+.peca small{color:var(--soft);font-size:14px}
+.peca .marca{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
+.peca:has(input:checked){border-color:var(--gold);background:rgba(224,176,98,.10)}
+.peca:has(input:checked) .marca{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 4px #1a1206}
+.peca.esgotada{opacity:.45;cursor:not-allowed}
+.moeda{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a93c 55%,#a8701f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);display:grid;place-items:center;color:#5a3a08;font:900 20px Cinzel,serif}
+.ficha{margin-top:20px;display:grid;gap:16px}
+.ficha label.campo{display:grid;gap:6px;font-weight:700;color:var(--cream)}
+.ficha label.campo small{font-weight:400;color:var(--soft)}
+.ficha input[type=text],.ficha input[type=email],.ficha input[type=tel],.ficha select{font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(8,20,40,.7);color:var(--cream)}
+.ficha input:focus,.ficha select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.aceite{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:15px;line-height:1.45}
+.aceite input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#e0b062}
+.aceite a{color:var(--gold)}
+.enviar{justify-self:start;border:0;cursor:pointer;font:inherit}
+.msg{border-radius:14px;padding:14px 16px;font-weight:700;display:none}
+.msg.ok{display:block;background:rgba(90,180,110,.15);border:1px solid rgba(90,180,110,.5);color:#cfeed6}
+.msg.erro{display:block;background:rgba(220,90,70,.12);border:1px solid rgba(220,90,70,.5);color:#f3c9c0}
+.regras{margin:20px 0 0;padding-left:22px;color:var(--soft);display:grid;gap:10px}
+.regras b{color:var(--cream)}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:rgba(241,230,204,.03)}
+details summary{cursor:pointer;font-weight:800;color:var(--cream)}
+details p{color:var(--soft);margin:10px 0 0}
+@media (max-width:760px){.passos{grid-template-columns:1fr 1fr}.pecas{grid-template-columns:1fr}.dois{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-pagina="testadores">
+<main class="tst">
+<section class="pagina">
+  <div class="eb">Teste fechado · Android</div>
+  <h1>Seja testador do AETHRION</h1>
+  <p class="lead">Jogue antes de todo mundo, ajude a lançar o jogo no Google Play e ganhe uma <b>peça exclusiva impressa em 3D, numerada e com NFC</b>: encoste no celular e ela libera um bônus no jogo.</p>
+  <div class="btns" style="justify-content:flex-start"><a class="btn ouro" href="#ficha">Quero participar</a><a class="btn vidro" href="#regras">Ver as regras</a></div>
+</section>
+
+<h2>Como funciona</h2>
+<ol class="passos">
+  <li><b>Inscreva-se</b><span>Preencha a ficha abaixo e escolha a sua peça.</span></li>
+  <li><b>Receba o convite</b><span>Mandamos por e-mail o link do teste no Google Play.</span></li>
+  <li><b>Jogue 14 dias</b><span>Mantenha o jogo instalado e abra todos os dias.</span></li>
+  <li><b>Ganhe a peça</b><span>O Diário do testador dá o seu código, e a peça vai pelo correio.</span></li>
+</ol>
+
+<h2 id="ficha">Escolha a sua peça</h2>
+<p class="lead">Cada peça é numerada e libera um bônus diferente na versão final do jogo.</p>
+<form class="ficha" id="form" novalidate>
+  <div class="pecas" role="radiogroup" aria-label="Peça">
+    <label class="peca" data-peca="ouro"><input type="radio" name="peca" value="Ouro"><span class="marca"></span>
+      <span class="ic"><span class="moeda">$</span></span><b>Peça do Ouro</b><span class="bonus">+10% de ouro</span><small>Comece cada partida com mais ouro para construir.</small></label>
+    <label class="peca" data-peca="braseiro"><input type="radio" name="peca" value="Braseiro"><span class="marca"></span>
+      <span class="ic"><img src="img/jogo/icone_braseiro.webp" alt=""></span><b>Peça do Braseiro</b><span class="bonus">+10% de alcance</span><small>Seus Braseiros atingem inimigos mais longe.</small></label>
+    <label class="peca" data-peca="balista"><input type="radio" name="peca" value="Balista"><span class="marca"></span>
+      <span class="ic"><img src="img/jogo/balista1.webp" alt=""></span><b>Peça da Balista</b><span class="bonus">+10% de dano</span><small>Cada flecha da Balista bate mais forte.</small></label>
+  </div>
+
+  <h2 style="margin-top:36px">Seus dados</h2>
+  <label class="campo">Nome<input type="text" name="nome" autocomplete="name" required></label>
+  <div class="dois">
+    <label class="campo">Telefone (WhatsApp)<input type="tel" name="telefone" autocomplete="tel" placeholder="(41) 99999-9999" required></label>
+    <label class="campo">Cidade e estado<input type="text" name="cidade" placeholder="Curitiba - PR" required></label>
+  </div>
+  <label class="campo">E-mail da sua conta Google<small>O mesmo e-mail que você usa na Play Store do seu celular Android. É por ele que o Google libera o teste.</small><input type="email" name="email" autocomplete="email" placeholder="voce@gmail.com" required></label>
+  <label class="campo">Seu celular tem NFC?<small>O bônus é ativado encostando a peça no celular.</small>
+    <select name="nfc" required><option value="">Escolha…</option><option>Sim</option><option>Não</option><option>Não sei</option></select></label>
+
+  <label class="aceite"><input type="checkbox" name="android" required><span>Tenho um celular <b>Android</b> e moro no Brasil.</span></label>
+  <label class="aceite"><input type="checkbox" name="regras" required><span>Li e concordo com as <a href="#regras">regras do teste</a>.</span></label>
+  <label class="aceite"><input type="checkbox" name="dados" required><span>Autorizo o uso dos meus dados apenas para o teste e o envio da peça, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+
+  <div class="msg" id="msg" role="status"></div>
+  <button type="submit" class="btn ouro enviar" id="enviar">Enviar inscrição</button>
+</form>
+
+<h2 id="regras">Regras do teste</h2>
+<ol class="regras">
+  <li>Para participar é preciso ter <b>celular Android</b>, uma <b>conta Google</b> e morar no Brasil.</li>
+  <li>Cada pessoa pode se inscrever <b>uma vez</b> e recebe <b>uma peça</b>. As vagas e as peças de cada tipo são limitadas: quando um tipo acaba, ele sai da ficha.</li>
+  <li>Depois da inscrição, você recebe por e-mail o convite com o link do teste no Google Play. Instale o AETHRION por esse link.</li>
+  <li>Mantenha o jogo <b>instalado e participando do teste por 14 dias seguidos</b> (é o que o Google exige para o jogo ser lançado) e abra-o <b>pelo menos uma vez por dia</b>: é assim que o Diário do testador conta os seus dias.</li>
+  <li>Ao completar os 14 dias, o <b>Diário do testador</b>, dentro do jogo, mostra o seu código de conclusão. Envie esse código pelo link do Diário, junto com o endereço de entrega.</li>
+  <li>A peça escolhida é enviada pelos Correios para o endereço informado na conclusão.</li>
+  <li>O bônus da peça vale na versão final do jogo e é ativado encostando a peça num celular com NFC.</li>
+  <li>Os seus dados são usados só para o teste e para o envio da peça, e não são compartilhados com ninguém.</li>
+</ol>
+
+<h2>Perguntas frequentes</h2>
+<details><summary>Tenho iPhone. Posso participar?</summary><p>Por enquanto não: este teste é só para Android. A versão para iPhone vem depois.</p></details>
+<details><summary>Preciso pagar alguma coisa?</summary><p>Não. A inscrição, o teste e a peça são gratuitos.</p></details>
+<details><summary>E se eu esquecer de abrir o jogo um dia?</summary><p>O importante é manter o jogo instalado e participar do teste até o fim. Se acontecer, fale com a gente pelo Instagram @towerlightgames.</p></details>
+<details><summary>Meu celular não tem NFC. E agora?</summary><p>Marque "Não" na ficha. Você continua participando e recebe a peça; vamos avisar como ativar o bônus nesses casos.</p></details>
+</main>
+
+<footer style="text-align:center">© 2026 Tower Light Games · <a href="privacidade.html">Política de privacidade</a></footer>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* Inscrições: os dados vão para um Formulário Google (que salva numa planilha).
+   Preencha FORM.url e os campos "entry.…" quando o formulário existir.
+   Para tirar um tipo de peça da ficha quando acabar, coloque o nome em FORM.esgotadas (ex.: ["braseiro"]). */
+var FORM={url:"",campos:{nome:"",telefone:"",cidade:"",email:"",nfc:"",peca:""},esgotadas:[]};
+(function(){
+var f=document.getElementById("form"),msg=document.getElementById("msg"),bt=document.getElementById("enviar");
+FORM.esgotadas.forEach(function(p){var l=f.querySelector('[data-peca="'+p+'"]');if(l){l.classList.add("esgotada");var i=l.querySelector("input");i.disabled=true;l.querySelector(".bonus").textContent="Esgotada";}});
+function aviso(t,tipo){msg.textContent=t;msg.className="msg "+tipo;msg.scrollIntoView({behavior:"smooth",block:"center"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+  var d=new FormData(f),peca=d.get("peca"),email=(d.get("email")||"").trim(),tel=(d.get("telefone")||"").replace(/\D/g,"");
+  if(!peca)return aviso("Escolha a peça que você quer ganhar.","erro");
+  if(!(d.get("nome")||"").trim())return aviso("Preencha o seu nome.","erro");
+  if(tel.length<10)return aviso("Confira o telefone, com DDD.","erro");
+  if(!(d.get("cidade")||"").trim())return aviso("Preencha a cidade e o estado.","erro");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return aviso("Confira o e-mail da sua conta Google.","erro");
+  if(!d.get("nfc"))return aviso("Conte se o seu celular tem NFC.","erro");
+  if(!d.get("android")||!d.get("regras")||!d.get("dados"))return aviso("Marque as três confirmações no fim da ficha.","erro");
+  if(!FORM.url)return aviso("As inscrições abrem em breve! Siga @towerlightgames no Instagram para saber quando.","erro");
+  var envio=new FormData();["nome","telefone","cidade","email","nfc","peca"].forEach(function(k){if(FORM.campos[k])envio.append(FORM.campos[k],(d.get(k)||"").toString().trim());});
+  bt.disabled=true;bt.textContent="Enviando…";
+  fetch(FORM.url,{method:"POST",mode:"no-cors",body:envio}).then(function(){
+    f.querySelectorAll("input,select,button").forEach(function(x){x.disabled=true;});
+    bt.textContent="Inscrição enviada";
+    aviso("Inscrição recebida! Em breve você recebe no e-mail "+email+" o convite para o teste. Peça escolhida: "+peca+".","ok");
+  }).catch(function(){bt.disabled=false;bt.textContent="Enviar inscrição";aviso("Não foi possível enviar agora. Confira a internet e tente de novo.","erro");});
+});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7cab78efee5b476b96df99ef0e37992f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
