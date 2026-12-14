@@ -78,7 +78,7 @@ details p{color:var(--soft);margin:10px 0 0}
 <p class="lead">São só <b>10 unidades de cada peça</b>. O número de série (01/10 a 10/10) fica gravado na tag NFC, e cada uma libera um bônus diferente na versão final do jogo.</p>
 <form class="ficha" id="form" novalidate>
   <div class="pecas" role="radiogroup" aria-label="Peça">
-    <label class="peca" data-peca="ouro"><input type="radio" name="peca" value="Ouro"><span class="marca"></span>
+    <label class="peca" data-peca="ouro"><input type="radio" name="peca" value="Pote de Ouro"><span class="marca"></span>
       <span class="ic"><img src="img/pecas/peca_pote.webp" alt="Pote de Ouro impresso em 3D"></span><b>Pote de Ouro</b><span class="bonus">+10% de ouro inicial</span><small>Comece a partida com mais ouro, no Fácil, no Médio ou no Difícil.</small></label>
     <label class="peca" data-peca="braseiro"><input type="radio" name="peca" value="Braseiro"><span class="marca"></span>
       <span class="ic"><img src="img/pecas/peca_braseiro.webp" alt="Braseiro impresso em 3D"></span><b>Braseiro</b><span class="bonus">+1 nível de alcance</span><small>Seus Braseiros alcançam como se tivessem uma melhoria a mais, até além do máximo.</small></label>
@@ -129,7 +129,7 @@ details p{color:var(--soft);margin:10px 0 0}
 /* Inscrições: os dados vão para um Formulário Google (que salva numa planilha).
    Preencha FORM.url e os campos "entry.…" quando o formulário existir.
    Para tirar um tipo de peça da ficha quando acabar, coloque o nome em FORM.esgotadas (ex.: ["braseiro"]). */
-var FORM={url:"",campos:{nome:"",telefone:"",cidade:"",email:"",peca:""},esgotadas:[]};
+var FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSfr9j5H6J_pqgvEPtLxdEsamRvadxKqVkByv95lG6DcXxfHiw/formResponse",campos:{nome:"entry.1031273866",telefone:"entry.129085409",cidade:"entry.269814384",email:"entry.927600633",peca:"entry.1489500478"},esgotadas:[]};
 (function(){
 var f=document.getElementById("form"),msg=document.getElementById("msg"),bt=document.getElementById("enviar");
 FORM.esgotadas.forEach(function(p){var l=f.querySelector('[data-peca="'+p+'"]');if(l){l.classList.add("esgotada");var i=l.querySelector("input");i.disabled=true;l.querySelector(".bonus").textContent="Esgotada";}});
