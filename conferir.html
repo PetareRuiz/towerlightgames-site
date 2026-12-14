@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Conferir código do Diário · Tower Light Games</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1a30;color:#f1e6cc;display:flex;justify-content:center;padding:28px 16px}
+main{width:100%;max-width:460px}
+h1{font-size:22px;color:#e0b062;margin:0 0 6px}
+p{color:#b9c3d3;font-size:14px;line-height:1.5}
+label{display:grid;gap:6px;margin-top:14px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid #3a4b66;background:#0f2140;color:#f1e6cc}
+input#cod{font-family:monospace;letter-spacing:2px;text-transform:uppercase}
+button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:#e0b062;color:#2a1c08;font-weight:800;font-size:17px;cursor:pointer}
+#res{margin-top:18px;border-radius:12px;padding:14px 16px;display:none;line-height:1.6}
+#res.ok{display:block;background:rgba(90,180,110,.15);border:1px solid rgba(90,180,110,.6)}
+#res.erro{display:block;background:rgba(220,90,70,.13);border:1px solid rgba(220,90,70,.6)}
+#res.alerta{display:block;background:rgba(224,176,98,.13);border:1px solid rgba(224,176,98,.6)}
+small{color:#8c98ad}
+</style>
+</head>
+<body>
+<main>
+<h1>Conferir código do Diário do testador</h1>
+<p>Página interna da Tower Light Games. Cole o e-mail e o código que o testador mandou.</p>
+<label>E-mail da inscrição<input id="email" type="email" placeholder="testador@gmail.com"></label>
+<label>Código<input id="cod" type="text" placeholder="XXXX-XXXX-XXXXX" autocomplete="off"></label>
+<label>Início do teste<input id="inicio" type="date" value="2026-12-18"></label>
+<label>Chave do Diário <small>(fica guardada neste navegador)</small><input id="chave" type="password" autocomplete="off"></label>
+<button id="conferir">Conferir</button>
+<div id="res"></div>
+</main>
+<script>
+var D0=Date.UTC(2026,11,1),B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var ch=document.getElementById("chave");try{ch.value=localStorage.getItem("tlg_chave_diario")||"";}catch(e){}
+function data(n){var x=new Date(D0+n*864e5);return String(x.getUTCDate()).padStart(2,"0")+"/"+String(x.getUTCMonth()+1).padStart(2,"0")+"/"+x.getUTCFullYear();}
+function b32(bytes){var bits=0,v=0,s="";bytes.forEach(function(b){v=((v&((1<<bits)-1))<<8)|b;bits+=8;while(bits>=5){s+=B32[(v>>>(bits-5))&31];bits-=5;}});if(bits>0)s+=B32[(v<<(5-bits))&31];return s;}
+function de32(s){var bits=0,v=0,out=[];for(var i=0;i<s.length;i++){var k=B32.indexOf(s[i]);if(k<0)return null;v=((v&((1<<bits)-1))<<5)|k;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8;}}return out;}
+function mostra(cls,html){var r=document.getElementById("res");r.className=cls;r.innerHTML=html;}
+document.getElementById("conferir").onclick=async function(){
+  var email=document.getElementById("email").value.trim().toLowerCase(),chave=ch.value.trim();
+  var c=document.getElementById("cod").value.toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(!email||!chave||c.length!==13)return mostra("erro","Preencha o e-mail, a chave e o código completo (13 letras e números).");
+  try{localStorage.setItem("tlg_chave_diario",chave);}catch(e){}
+  var bs=de32(c);if(!bs||bs.length<8)return mostra("erro","Código com caracteres inválidos.");
+  var a=bs[0],b=bs[1];
+  var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(chave),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  var s=new Uint8Array(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode("AETHD1|"+email+"|"+a+"|"+b)));
+  var certo=b32([a,b].concat(Array.from(s.slice(0,6))));
+  if(certo!==c)return mostra("erro","<b>Código inválido</b> para este e-mail. Confira se o e-mail é o mesmo que o testador digitou no Diário.");
+  var ini=document.getElementById("inicio").value.split("-"),di=Math.floor((Date.UTC(+ini[0],+ini[1]-1,+ini[2])-D0)/864e5);
+  var n=new Date(),hoje=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-D0)/864e5);
+  var avisos=[];
+  if(a<di)avisos.push("O primeiro dia ("+data(a)+") é anterior ao início do teste.");
+  if(b>hoje)avisos.push("O 14º dia ("+data(b)+") está no futuro: o relógio do celular pode ter sido adiantado.");
+  if(b-a<13)avisos.push("Os 14 dias não fecham (intervalo curto demais).");
+  var info="1º dia: <b>"+data(a)+"</b><br>14º dia: <b>"+data(b)+"</b>";
+  if(avisos.length)mostra("alerta","<b>Código verdadeiro, mas confira:</b><br>"+avisos.join("<br>")+"<br><br>"+info);
+  else mostra("ok","<b>Código válido.</b> Pode enviar a peça.<br><br>"+info);
+};
+</script>
+</body>
+</html>
