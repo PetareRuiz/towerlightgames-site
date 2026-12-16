@@ -129,7 +129,7 @@ details p{color:var(--soft);margin:10px 0 0}
 /* Inscrições: os dados vão para um Formulário Google (que salva numa planilha).
    Preencha FORM.url e os campos "entry.…" quando o formulário existir.
    Para tirar um tipo de peça da ficha quando acabar, coloque o nome em FORM.esgotadas (ex.: ["braseiro"]). */
-var FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSfr9j5H6J_pqgvEPtLxdEsamRvadxKqVkByv95lG6DcXxfHiw/formResponse",campos:{nome:"entry.1031273866",telefone:"entry.129085409",cidade:"entry.269814384",email:"entry.927600633",peca:"entry.1489500478"},esgotadas:[]};
+var FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSfr9j5H6J_pqgvEPtLxdEsamRvadxKqVkByv95lG6DcXxfHiw/formResponse",campos:{nome:"entry.1031273866",telefone:"entry.129085409",cidade:"entry.269814384",email:"entry.927600633",peca:"entry.1489500478"},esgotadas:["vigia"]};
 (function(){
 var f=document.getElementById("form"),msg=document.getElementById("msg"),bt=document.getElementById("enviar");
 FORM.esgotadas.forEach(function(p){var l=f.querySelector('[data-peca="'+p+'"]');if(l){l.classList.add("esgotada");var i=l.querySelector("input");i.disabled=true;l.querySelector(".bonus").textContent="Esgotada";}});
