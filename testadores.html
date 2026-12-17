@@ -129,7 +129,7 @@ details p{color:var(--soft);margin:10px 0 0}
 /* Inscrições: os dados vão para um Formulário Google (que salva numa planilha).
    Preencha FORM.url e os campos "entry.…" quando o formulário existir.
    Para tirar um tipo de peça da ficha quando acabar, coloque o nome em FORM.esgotadas (ex.: ["braseiro"]). */
-var FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSfr9j5H6J_pqgvEPtLxdEsamRvadxKqVkByv95lG6DcXxfHiw/formResponse",campos:{nome:"entry.1031273866",telefone:"entry.129085409",cidade:"entry.269814384",email:"entry.927600633",peca:"entry.1489500478"},esgotadas:["vigia","ouro"],encerrado:false};
+var FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSfr9j5H6J_pqgvEPtLxdEsamRvadxKqVkByv95lG6DcXxfHiw/formResponse",campos:{nome:"entry.1031273866",telefone:"entry.129085409",cidade:"entry.269814384",email:"entry.927600633",peca:"entry.1489500478"},esgotadas:["vigia","ouro"],encerrado:true};
 (function(){
 var f=document.getElementById("form"),msg=document.getElementById("msg"),bt=document.getElementById("enviar");
 if(FORM.encerrado){var fh=document.getElementById("ficha");fh.textContent="Inscrições encerradas";fh.nextElementSibling.innerHTML="Obrigado! As vagas de testador do AETHRION foram todas preenchidas. Siga <a href=\"https://instagram.com/towerlightgames\">@towerlightgames</a> para saber do lançamento no Google Play.";f.style.display="none";
